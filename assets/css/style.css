@@ -1,0 +1,322 @@
+/* =========================================================
+   YAYA ATELIER — Wix版デザインをそのまま再現
+   ========================================================= */
+:root {
+  --black: #000;
+  --white: #fff;
+  --paper: #f5f5f5;
+  --gray: #8f8f8f;
+  --charcoal: #5d5d61;
+  --footer: #575757;
+  --accent: #eaff24;
+
+  --header-h: 57px;
+  --content-w: 980px;
+
+  --font-en: "Cormorant Garamond", "Times New Roman", serif;
+  --font-mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --font-gothic: "Yu Gothic", "YuGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, var(--font-gothic);
+  --font-futura: "Futura", "Jost", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-gothic);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+.brand {
+  position: absolute; left: 80px;
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+.menu-toggle {
+  width: 28px; height: 20px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.menu-toggle span { display: block; height: 1.5px; background: var(--black); transition: transform .3s, opacity .3s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9.25px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9.25px) rotate(-45deg); }
+
+.menu {
+  position: fixed; inset: var(--header-h) 0 0 0; z-index: 40;
+  background: rgba(255, 255, 255, .97);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+.menu[hidden] { display: none; }
+.menu a {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 32px;
+  text-decoration: none;
+}
+.menu a:hover { opacity: .5; }
+
+/* 右端の黄色いContactタブ */
+.contact-tab {
+  position: fixed; right: 0; top: 300px; z-index: 30;
+  width: 64px; height: 260px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl;
+  font-family: var(--font-futura);
+  font-size: 16px;
+  text-decoration: none;
+  transition: width .2s;
+}
+.contact-tab:hover { width: 72px; }
+
+/* ---------- hero ---------- */
+.hero {
+  height: 1000px; /* Wix版と同じ固定の高さ */
+  overflow: hidden;
+  background: #e8e6e1;
+}
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+/* ---------- featured (Portfolio) ---------- */
+.featured { background: var(--paper); padding: 72px 20px; }
+.featured-card {
+  max-width: var(--content-w); margin: 0 auto;
+  background: var(--white);
+  display: grid; grid-template-columns: 392px 1fr;
+  min-height: 551px;
+}
+.featured-card .cover { width: 100%; height: 100%; object-fit: cover; }
+.featured-body {
+  padding: 92px 64px 64px 107px;
+}
+.featured-status { font-size: 16px; letter-spacing: .05em; }
+.featured-title {
+  margin: 30px 0 0;
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 38px;
+  letter-spacing: .1em;
+  line-height: 1.3;
+}
+.featured-reading { margin-top: 6px; font-family: var(--font-mincho); font-size: 12px; letter-spacing: .15em; }
+.featured-desc {
+  margin-top: 62px;
+  font-family: var(--font-mincho);
+  font-size: 16px; line-height: 1.5; letter-spacing: .1em;
+  white-space: pre-line;
+}
+.featured-links { margin-top: 68px; display: flex; flex-wrap: wrap; gap: 13px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 180px; height: 42px;
+  font-size: 14px; letter-spacing: .05em; text-decoration: none;
+  transition: opacity .2s;
+}
+.btn:hover { opacity: .75; }
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-light { background: var(--paper); color: var(--charcoal); }
+
+/* ---------- projects ---------- */
+.projects { background: var(--black); color: var(--white); padding: 52px 20px 70px; }
+.project-grid {
+  max-width: var(--content-w); margin: 60px auto 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.project-card {
+  position: relative; display: block;
+  aspect-ratio: 478 / 638;
+  overflow: hidden;
+  text-decoration: none; color: var(--white);
+}
+.project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.project-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(0, 0, 0, .3);
+  transition: background .3s;
+}
+a.project-card:hover img { transform: scale(1.04); }
+a.project-card:hover::after { background: rgba(0, 0, 0, .5); }
+.project-text {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 24px; text-align: center;
+  font-family: var(--font-mincho);
+}
+.project-title { margin: 0; font-family: var(--font-en), var(--font-mincho); font-weight: 600; font-size: 25px; letter-spacing: 0; line-height: 1.4; }
+.project-desc { margin-top: 10px; padding: 0 36px; font-size: 14px; line-height: 1.3; white-space: pre-line; }
+
+/* ---------- about ---------- */
+.about { padding: 30px 20px 110px; }
+.about-inner {
+  max-width: 1063px; margin: 70px auto 0;
+  display: grid; grid-template-columns: 450px 1fr; gap: 47px; align-items: start;
+}
+.about-photo { margin: 0; border: 2px solid var(--black); aspect-ratio: 450 / 600; overflow: hidden; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-text { padding-top: 18px; }
+.about-name { font-size: 40px; font-weight: 400; letter-spacing: .05em; }
+.about-name span { margin-left: 20px; font-family: var(--font-futura); font-size: 14px; letter-spacing: 0; }
+.about-lead { margin-top: 28px; font-size: 20px; line-height: 2; letter-spacing: .05em; }
+.about-body { margin-top: 36px; font-size: 15px; line-height: 1.6; max-width: 565px; }
+.about-body p + p { margin-top: 24px; }
+.about-body p:first-child { line-height: 1.9; }
+
+/* ---------- awards ---------- */
+.awards { background: var(--gray); color: var(--white); padding: 50px 20px 86px; }
+.award-list {
+  width: fit-content; max-width: 100%; margin: 48px auto 0;
+  font-family: var(--font-helvetica); font-weight: 400; font-size: 16px; line-height: 2.06;
+}
+.award-list li { display: flex; gap: 16px; }
+.award-list .date { font-weight: 300; flex-shrink: 0; }
+
+/* ---------- skills ---------- */
+.skills { background: var(--paper); padding: 50px 20px 86px; }
+.skills .section-title { color: var(--charcoal); }
+.skill-list {
+  margin-top: 46px; text-align: center;
+  font-family: var(--font-helvetica); font-weight: 400; font-size: 16px; line-height: 1.5; color: #222;
+}
+.skill-list li + li { margin-top: 20px; }
+
+/* ---------- contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 2fr; }
+.contact-info {
+  background: var(--black); color: var(--white);
+  padding: 110px 40px 110px 93px;
+  font-family: var(--font-mincho); font-size: 16px; line-height: 1.4; letter-spacing: .05em;
+}
+.contact-info h2 { margin: 0 0 50px; font-family: var(--font-en); font-weight: 500; font-size: 40px; letter-spacing: 0; }
+.contact-info p + p { margin-top: 32px; }
+.contact-info p:nth-of-type(2) { max-width: 290px; }
+.contact-mail { margin-top: 60px !important; font-family: var(--font-helvetica); letter-spacing: 0; }
+.contact-mail a { text-decoration: none; }
+.contact-mail a:hover { text-decoration: underline; }
+
+.contact-form-wrap { padding: 108px 176px 100px 174px; }
+.contact-form { max-width: 612px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.form-field { margin-bottom: 18px; }
+.form-field label { display: block; margin-bottom: 8px; font-family: var(--font-helvetica); font-size: 14px; }
+.form-field input, .form-field textarea {
+  width: 100%;
+  border: 1px solid var(--black); border-radius: 0;
+  padding: 8px 10px;
+  font: 16px var(--font-gothic);
+  background: var(--white);
+}
+.form-field input { height: 37px; }
+.form-field textarea { height: 86px; resize: vertical; }
+.form-field input:focus, .form-field textarea:focus { outline: 2px solid var(--black); outline-offset: -1px; }
+.contact-form button {
+  width: 100%; height: 36px; margin-top: 2px;
+  border: 0; background: var(--black); color: var(--white);
+  font-family: var(--font-helvetica); font-size: 14px; cursor: pointer;
+}
+.contact-form button:disabled { opacity: .5; cursor: default; }
+.contact-note { margin-top: 14px; min-height: 1.5em; font-family: var(--font-helvetica); font-size: 14px; }
+.botcheck { display: none; }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--footer); color: #ddd; text-align: center; padding: 44px 20px 40px; }
+.sns { display: flex; justify-content: center; gap: 22px; }
+.sns a { display: block; width: 22px; height: 22px; color: #bdbdbd; transition: color .2s; }
+.sns a:hover { color: var(--white); }
+.sns svg { width: 100%; height: 100%; fill: currentColor; }
+.copyright { margin-top: 36px; font-family: var(--font-helvetica); font-size: 12px; }
+
+/* =========================================================
+   タブレット
+   ========================================================= */
+@media (max-width: 1100px) {
+  .contact-form-wrap { padding: 100px 60px; }
+  .contact-info { padding-left: 50px; }
+  .about-inner { grid-template-columns: 380px 1fr; }
+}
+
+/* =========================================================
+   スマホ（Wix版はスマホ専用レイアウトがなかったので、縦積みにしている）
+   ========================================================= */
+@media (max-width: 760px) {
+  :root { --header-h: 52px; }
+  .brand { left: 16px; font-size: 15px; }
+  .menu-toggle { position: absolute; right: 16px; }
+  .section-title { font-size: 40px; }
+
+  .contact-tab { width: 36px; height: 120px; top: auto; bottom: 90px; font-size: 13px; }
+  .contact-tab:hover { width: 36px; }
+
+  .hero { height: 560px; }
+  .hero img { object-position: 62% center; }
+
+  .featured { padding: 40px 16px; }
+  .featured-card { grid-template-columns: 1fr; min-height: 0; }
+  .featured-card .cover { height: auto; }
+  .featured-body { padding: 36px 24px 40px; }
+  .featured-title { margin-top: 16px; font-size: 30px; }
+  .featured-desc { margin-top: 28px; }
+  .featured-links { margin-top: 32px; }
+  .btn { flex: 1 1 140px; width: auto; }
+
+  .projects { padding: 44px 16px 56px; }
+  .project-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+  .project-text { padding: 0 16px; }
+  .project-title { font-size: 20px; }
+  .project-desc { padding: 0 12px; font-size: 13px; }
+
+  .about { padding: 44px 16px 64px; }
+  .about-inner { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+  .about-photo { max-width: 320px; width: 100%; margin: 0 auto; }
+  .about-text { padding-top: 0; }
+  .about-name { font-size: 32px; }
+  .about-lead { font-size: 15.5px; line-height: 1.9; }
+  .about-body { font-size: 14px; }
+
+  .awards, .skills { padding: 44px 16px 56px; }
+  .award-list { margin-top: 32px; font-size: 14px; line-height: 1.7; }
+  .award-list li { flex-direction: column; gap: 0; }
+  .award-list li + li { margin-top: 14px; }
+  .skill-list { margin-top: 32px; font-size: 14px; }
+
+  .contact { grid-template-columns: 1fr; }
+  .contact-info { padding: 56px 24px; }
+  .contact-info h2 { margin-bottom: 32px; }
+  .contact-info p:nth-of-type(2) { max-width: none; }
+  .contact-mail { margin-top: 36px !important; }
+  .contact-form-wrap { padding: 48px 16px 56px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+}
